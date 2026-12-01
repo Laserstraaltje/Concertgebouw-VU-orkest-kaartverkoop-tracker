@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Volg de geschatte kaartverkoop voor het VU-Orkest in Het Concertgebouw.">
+    <title>Kaartverkoop VU-Orkest · Het Concertgebouw</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="VU-Orkest tickettracker">
+          <span class="brand-mark" aria-hidden="true">VU</span>
+          <span class="brand-copy"><strong>VU-Orkest</strong><span>KAARTVERKOOP TRACKER</span></span>
+        </a>
+        <a class="ticket-link" href="https://tix.concertgebouw.nl/nl/buyingflow/tickets/60895/123787/#tixsp" target="_blank" rel="noreferrer">
+          Bekijk de zaalplattegrond <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> CONCERTGEBOUW · GROTE ZAAL</p>
+        <h1 id="page-title">De kaartverkoop,<br><em>in beeld.</em></h1>
+        <p class="event-copy">Het VU-Orkest speelt in Het Concertgebouw</p>
+        <p class="event-date"><span aria-hidden="true">◷</span> Woensdag 3 februari 2027 <span class="date-divider">·</span> 20:15</p>
+      </section>
+
+      <section class="stats-grid" aria-label="Laatste stand">
+        <article class="stat-card stat-primary">
+          <div class="stat-heading"><span>Geschat verkocht</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+          <div class="stat-value" id="sold-value">—</div>
+          <div class="stat-foot"><span class="stat-dot" aria-hidden="true"></span> tickets volgens laatste meting</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Verkoopbare plaatsen</span><span class="stat-icon capacity-icon" aria-hidden="true">◌</span></div>
+          <div class="stat-value" id="capacity-value">—</div>
+          <div class="stat-foot">na aftrek van podium en reservering</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Laatste meting</span><span class="stat-icon time-icon" aria-hidden="true">◷</span></div>
+          <div class="stat-value stat-value-small" id="updated-value">—</div>
+          <div class="stat-foot" id="available-foot">beschikbare plaatsen: —</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Metingen</span><span class="stat-icon points-icon" aria-hidden="true">⌁</span></div>
+          <div class="stat-value" id="points-value">—</div>
+          <div class="stat-foot" id="change-foot">groei sinds gisteren: —</div>
+        </article>
+      </section>
+
+      <section class="chart-card" aria-labelledby="chart-title">
+        <div class="chart-header">
+          <div>
+            <p class="eyebrow chart-eyebrow">VERKOOP IN DE TIJD</p>
+            <h2 id="chart-title">Verkoopontwikkeling</h2>
+          </div>
+          <div class="chart-legend"><span class="legend-line" aria-hidden="true"></span> Geschat verkocht</div>
+        </div>
+        <p class="chart-note" id="chart-note" hidden>De trendlijn verschijnt na de volgende meting.</p>
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="sales-chart" viewBox="0 0 920 350" role="img" aria-label="Grafiek van het geschatte aantal verkochte tickets"></svg>
+          <p class="chart-tooltip" id="chart-tooltip" role="status" hidden></p>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">↗</span>
+            <strong>Nog geen meetpunten</strong>
+            <span>De grafiek verschijnt zodra de eerste meting is opgeslagen.</span>
+          </div>
+        </div>
+        <div class="chart-footer">
+          <span><span class="source-dot" aria-hidden="true"></span>Automatisch bijgewerkt, ongeveer elke 6 uur</span>
+          <a class="download-link" href="data/vu_orkest_tickets.csv" download>Download meetgegevens <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <aside class="method-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p><strong>Hoe wordt dit geteld?</strong> Podiumplaatsen die nog niet in de verkoop zijn, tellen niet mee. Ook is een reservering van circa 200 plaatsen buiten de verkoopbare capaciteit gehouden. Verkochte kaarten zijn daarom een <em>schatting</em> op basis van de openbare zaalplattegrond.</p>
+      </aside>
+
+      <footer class="page-footer">
+        <span>Een momentopname van de openbare ticketstatus</span>
+        <a href="https://www.concertgebouw.nl/" target="_blank" rel="noreferrer">Het Concertgebouw <span aria-hidden="true">↗</span></a>
+      </footer>
+      <p class="load-error" id="load-error" role="alert" hidden>De meetgegevens konden niet worden geladen. Probeer de pagina later opnieuw.</p>
+    </main>
+  </body>
+</html>

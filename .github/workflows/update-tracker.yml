@@ -1,0 +1,60 @@
+name: Update ticket tracker
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "site/index.html"
+      - "site/styles.css"
+      - "site/app.js"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/update-tracker.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  update-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test tracker calculations
+        run: python -m unittest discover -s tests
+      - name: Collect current seat availability
+        run: python scripts/update_tracker.py
+      - name: Save updated measurement
+        run: |
+          if ! git diff --quiet -- site/data/vu_orkest_tickets.csv; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add site/data/vu_orkest_tickets.csv
+            git commit -m "Update ticket sales measurement"
+            git push
+          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
