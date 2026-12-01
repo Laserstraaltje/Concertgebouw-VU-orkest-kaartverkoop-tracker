@@ -209,6 +209,7 @@ h2 { margin: 6px 0 0; font: 700 20px "Manrope", sans-serif; letter-spacing: -.04
 }
 .method-note p { margin: 0; color: #747d7a; font-size: 10px; line-height: 1.65; }
 .method-note strong { color: #424c49; }
+.project-note { margin: -11px 0 20px; color: #89908f; font-size: 10px; line-height: 1.6; }
 .page-footer {
   justify-content: space-between;
   border-top: 1px solid #e5e5df;
