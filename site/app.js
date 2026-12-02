@@ -49,14 +49,18 @@ function showStats(points) {
   document.querySelector("#capacity-value").textContent = formatNumber(latest.capacity);
   document.querySelector("#updated-value").textContent = formatTime(latest.time);
   document.querySelector("#available-foot").textContent = `beschikbare plaatsen: ${formatNumber(latest.available)}`;
-  document.querySelector("#points-value").textContent = formatNumber(points.length);
+  document.querySelector("#measurement-count").textContent =
+    `${formatNumber(points.length)} ${points.length === 1 ? "meting" : "metingen"}`;
 
   const latestDate = latest.time.slice(0, 10);
-  const previous = [...points].reverse().find((point) => point.time.slice(0, 10) < latestDate);
+  const previousDate = new Date(`${latestDate}T00:00:00Z`);
+  previousDate.setUTCDate(previousDate.getUTCDate() - 1);
+  const previousDateString = previousDate.toISOString().slice(0, 10);
+  const previous = [...points].reverse().find((point) => point.time.slice(0, 10) === previousDateString);
   const change = previous ? latest.sold - previous.sold : null;
-  document.querySelector("#change-foot").textContent = change === null
-    ? "groei sinds gisteren: —"
-    : `groei sinds gisteren: ${change > 0 ? "+" : ""}${formatNumber(change)}`;
+  document.querySelector("#daily-sales-value").textContent = change === null
+    ? "—"
+    : `${change > 0 ? "+" : ""}${formatNumber(change)}`;
 }
 
 function drawChart(points) {
@@ -153,8 +157,8 @@ async function loadTracker() {
       document.querySelector("#capacity-value").textContent = "—";
       document.querySelector("#updated-value").textContent = "—";
       document.querySelector("#available-foot").textContent = "beschikbare plaatsen: —";
-      document.querySelector("#points-value").textContent = "0";
-      document.querySelector("#change-foot").textContent = "groei sinds gisteren: —";
+      document.querySelector("#daily-sales-value").textContent = "—";
+      document.querySelector("#measurement-count").textContent = "0 metingen";
     }
     drawChart(points);
   } catch (error) {
