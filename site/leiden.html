@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <meta name="description" content="Volg de voorlopige kaartverkoop voor het VU-Orkest in de Stadsgehoorzaal.">
+    <title>Kaartverkoop VU-Orkest · Stadsgehoorzaal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="leiden.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="VU-Orkest tickettracker">
+          <span class="brand-mark" aria-hidden="true">VU</span>
+          <span class="brand-copy"><strong>VU-Orkest</strong><span>KAARTVERKOOP TRACKER</span></span>
+        </a>
+        <a class="ticket-link" href="index.html">Concertgebouw tracker <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> STADSGEHOORZAAL · GROTE ZAAL</p>
+        <h1 id="page-title">De kaartverkoop,<br><em>in beeld.</em></h1>
+        <p class="event-copy">VU-Orkest speelt Prokofjev 5</p>
+        <p class="event-date"><span aria-hidden="true">◷</span> Maandag 1 februari 2027 <span class="date-divider">·</span> 20:15</p>
+      </section>
+
+      <section class="stats-grid" aria-label="Eerste momentopname">
+        <article class="stat-card stat-primary">
+          <div class="stat-heading"><span>Geschat verkocht</span><span class="stat-icon" aria-hidden="true">↗</span></div>
+          <div class="stat-value" id="sold-range">—</div>
+          <div class="stat-foot"><span class="stat-dot" aria-hidden="true"></span> voorlopige openingsschatting</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Stoelen op zaalplan</span><span class="stat-icon capacity-icon" aria-hidden="true">◌</span></div>
+          <div class="stat-value" id="seat-count">—</div>
+          <div class="stat-foot">geteld op de openbare plattegrond</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Niet als verkocht geteld</span><span class="stat-icon time-icon" aria-hidden="true">?</span></div>
+          <div class="stat-value" id="other-range">—</div>
+          <div class="stat-foot">beschikbaar, gereserveerd of nog niet open</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-heading"><span>Laatste meting</span><span class="stat-icon points-icon" aria-hidden="true">◷</span></div>
+          <div class="stat-value stat-value-small" id="measured-value">—</div>
+          <div class="stat-foot">eerste momentopname</div>
+        </article>
+      </section>
+
+      <aside class="method-note">
+        <span class="note-icon" aria-hidden="true">i</span>
+        <p><strong>Voorlopige telling.</strong> De plattegrond toont 834 stoelplaatsen, maar maakt niet duidelijk of niet-selecteerbare stoelen verkocht, gereserveerd of nog niet in verkoop zijn. Daarom wordt alleen de openingsschatting van 0–20 verkochte tickets getoond; de overige stoelen tellen niet automatisch mee als verkocht. De cijfers worden handmatig bijgewerkt.</p>
+      </aside>
+
+      <p class="project-note">Onafhankelijk hobbyproject, niet verbonden aan Het Concertgebouw, de Stadsgehoorzaal of het VU-Orkest en niet bedoeld voor commerciële doeleinden.</p>
+
+      <footer class="page-footer">
+        <a href="index.html">Concertgebouw tracker</a>
+        <a href="data/leidse_schouwburg_tickets.csv" download>Download meetgegevens <span aria-hidden="true">↓</span></a>
+        <a href="https://leidseschouwburg-stadsgehoorzaal.nl/" target="_blank" rel="noreferrer">Leidse Schouwburg · Stadsgehoorzaal <span aria-hidden="true">↗</span></a>
+      </footer>
+      <p class="load-error" id="load-error" role="alert" hidden>De meetgegevens konden niet worden geladen. Probeer de pagina later opnieuw.</p>
+    </main>
+  </body>
+</html>

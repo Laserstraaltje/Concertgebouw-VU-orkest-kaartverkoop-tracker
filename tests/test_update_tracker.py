@@ -39,6 +39,11 @@ class EstimateSalesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reserved-seat estimate"):
             estimate_sales([Seat("1", "clk", "3", 700)], reserved_seats=2)
 
+    def test_uses_the_configured_reserved_seat_estimate_by_default(self):
+        seats = [Seat(str(index), "occ", "3", 700) for index in range(150)]
+        seats.append(Seat("available", "clk", "3", 700))
+        self.assertEqual(estimate_sales(seats), (0, 1, 1))
+
 
 if __name__ == "__main__":
     unittest.main()
