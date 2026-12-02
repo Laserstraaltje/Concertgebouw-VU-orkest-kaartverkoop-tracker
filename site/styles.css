@@ -38,6 +38,7 @@ a { color: inherit; }
 }
 
 .topbar { justify-content: space-between; padding-bottom: 24px; }
+.topbar-actions { display: flex; align-items: center; gap: 10px; }
 .brand { gap: 12px; text-decoration: none; }
 .brand-mark {
   display: grid;
@@ -67,6 +68,15 @@ a { color: inherit; }
 }
 .ticket-link:hover { border-color: #c9c4ba; background: #fff; }
 .ticket-link span { color: var(--accent); font-size: 15px; }
+.ticket-link-accent {
+  border-color: var(--accent);
+  padding: 12px 17px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+}
+.ticket-link-accent:hover { border-color: var(--accent-dark); background: var(--accent-dark); }
+.ticket-link-accent span { color: #fff; }
 
 .intro { padding: 36px 0 27px; }
 .eyebrow {
@@ -232,7 +242,8 @@ h2 { margin: 6px 0 0; font: 700 20px "Manrope", sans-serif; letter-spacing: -.04
 
 @media (max-width: 520px) {
   .page-shell { width: min(100% - 30px, 440px); padding-top: 17px; }
-  .topbar { padding-bottom: 18px; }
+  .topbar { flex-wrap: wrap; gap: 12px; padding-bottom: 18px; }
+  .topbar-actions { width: 100%; flex-wrap: wrap; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-copy strong { font-size: 12px; }
   .brand-copy span { font-size: 8px; }
