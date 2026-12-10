@@ -17,7 +17,7 @@ TAKEN_SEATS_URL = (
     "https://tix.concertgebouw.nl/nl/buyingflow/takenseats/"
     f"?eventId={EVENT_ID}&groupId=0&subscriptionId=0&split=false"
 )
-RESERVED_SEATS = 150
+RESERVED_SEATS = 200
 PODIUM_PRICE_ZONE = "4"
 PODIUM_MAX_Y = 600
 DATA_FILE = Path(__file__).resolve().parents[1] / "site" / "data" / "vu_orkest_tickets.csv"

@@ -8,8 +8,10 @@ on:
     branches: [main]
     paths:
       - "site/index.html"
+      - "site/leiden.html"
       - "site/styles.css"
       - "site/app.js"
+      - "site/leiden.js"
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/update-tracker.yml"
@@ -37,12 +39,14 @@ jobs:
         run: python -m unittest discover -s tests
       - name: Collect current seat availability
         run: python scripts/update_tracker.py
+      - name: Collect current Stadsgehoorzaal availability
+        run: python scripts/update_leiden_tracker.py
       - name: Save updated measurement
         run: |
-          if ! git diff --quiet -- site/data/vu_orkest_tickets.csv; then
+          if ! git diff --quiet -- site/data/vu_orkest_tickets.csv site/data/leidse_schouwburg_tickets.csv; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/data/vu_orkest_tickets.csv
+            git add site/data/vu_orkest_tickets.csv site/data/leidse_schouwburg_tickets.csv
             git commit -m "Update ticket sales measurement"
             git push
           fi

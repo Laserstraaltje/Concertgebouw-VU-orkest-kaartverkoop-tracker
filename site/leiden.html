@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="leiden.js" defer></script>
+    <script src="leiden.js?v=2" defer></script>
   </head>
   <body>
     <main class="page-shell">
@@ -29,11 +29,11 @@
         <p class="event-date"><span aria-hidden="true">◷</span> Maandag 1 februari 2027 <span class="date-divider">·</span> 20:15</p>
       </section>
 
-      <section class="stats-grid" aria-label="Eerste momentopname">
+      <section class="stats-grid" aria-label="Laatste stand">
         <article class="stat-card stat-primary">
           <div class="stat-heading"><span>Geschat verkocht</span><span class="stat-icon" aria-hidden="true">↗</span></div>
           <div class="stat-value" id="sold-range">—</div>
-          <div class="stat-foot"><span class="stat-dot" aria-hidden="true"></span> voorlopige openingsschatting</div>
+          <div class="stat-foot"><span class="stat-dot" aria-hidden="true"></span> schatting op basis van de zaalstatus</div>
         </article>
         <article class="stat-card">
           <div class="stat-heading"><span>Stoelen op zaalplan</span><span class="stat-icon capacity-icon" aria-hidden="true">◌</span></div>
@@ -48,20 +48,43 @@
         <article class="stat-card">
           <div class="stat-heading"><span>Laatste meting</span><span class="stat-icon points-icon" aria-hidden="true">◷</span></div>
           <div class="stat-value stat-value-small" id="measured-value">—</div>
-          <div class="stat-foot">eerste momentopname</div>
+          <div class="stat-foot">laatste meetmoment</div>
         </article>
+      </section>
+
+      <section class="chart-card" aria-labelledby="chart-title">
+        <div class="chart-header">
+          <div>
+            <p class="eyebrow chart-eyebrow">VERKOOP IN DE TIJD</p>
+            <h2 id="chart-title">Verkoopontwikkeling</h2>
+          </div>
+          <div class="chart-legend"><span class="legend-line" aria-hidden="true"></span> Geschat verkocht</div>
+        </div>
+        <p class="chart-note" id="chart-note" hidden>De trendlijn verschijnt na de volgende meting.</p>
+        <div class="chart-wrap" id="chart-wrap">
+          <svg id="sales-chart" viewBox="0 0 920 350" role="img" aria-label="Grafiek van het geschatte aantal verkochte tickets"></svg>
+          <p class="chart-tooltip" id="chart-tooltip" role="status" hidden></p>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-icon" aria-hidden="true">↗</span>
+            <strong>Nog geen meetpunten</strong>
+            <span>De grafiek verschijnt zodra de eerste meting is opgeslagen.</span>
+          </div>
+        </div>
+        <div class="chart-footer">
+          <span><span class="source-dot" aria-hidden="true"></span>Automatisch bijgewerkt, ongeveer elke 6 uur</span>
+          <a class="download-link" href="data/leidse_schouwburg_tickets.csv" download>Download meetgegevens <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
 
       <aside class="method-note">
         <span class="note-icon" aria-hidden="true">i</span>
-        <p><strong>Voorlopige telling.</strong> De plattegrond toont 834 stoelplaatsen, maar maakt niet duidelijk of niet-selecteerbare stoelen verkocht, gereserveerd of nog niet in verkoop zijn. Daarom wordt alleen de openingsschatting van 0–20 verkochte tickets getoond; de overige stoelen tellen niet automatisch mee als verkocht. De cijfers worden handmatig bijgewerkt.</p>
+        <p><strong>Geschatte telling.</strong> De grafiek start vandaag op 51 verkochte kaarten. Daarna tellen veranderingen in het aantal beschikbare stoelen op de openbare zaalplattegrond als verkoop. Tijdelijke of andere blokkades en vrijgekomen stoelen kunnen de schatting beïnvloeden.</p>
       </aside>
 
       <p class="project-note">Onafhankelijk hobbyproject, niet verbonden aan Het Concertgebouw, de Stadsgehoorzaal of het VU-Orkest en niet bedoeld voor commerciële doeleinden.</p>
 
       <footer class="page-footer">
         <a href="index.html">Concertgebouw tracker</a>
-        <a href="data/leidse_schouwburg_tickets.csv" download>Download meetgegevens <span aria-hidden="true">↓</span></a>
         <a href="https://leidseschouwburg-stadsgehoorzaal.nl/" target="_blank" rel="noreferrer">Leidse Schouwburg · Stadsgehoorzaal <span aria-hidden="true">↗</span></a>
       </footer>
       <p class="load-error" id="load-error" role="alert" hidden>De meetgegevens konden niet worden geladen. Probeer de pagina later opnieuw.</p>

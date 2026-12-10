@@ -5,10 +5,11 @@ Een statisch dashboard voor de kaartverkoop van het VU-Orkest in de Grote Zaal v
 ## Telling
 
 - De podiumplaatsen bovenaan de zaalplattegrond (prijszone 4, kaartpositie boven `y=600`) zijn uitgesloten, ook zolang ze nog niet beschikbaar zijn.
-- Circa 150 gereserveerde plaatsen worden afgetrokken van de verkoopbare capaciteit.
+- Circa 200 gereserveerde plaatsen worden afgetrokken van de verkoopbare capaciteit.
 - `Geschat verkocht` is de resterende capaciteit min het aantal op dat moment selecteerbare stoelen. Dit is een schatting; een tijdelijke blokkade of reservering kan als verkocht lijken.
 - De podiumuitsluiting volgt de positie en prijszone in de gepubliceerde SVG. Controleer die selectie als de zaalplattegrond verandert.
-- `site/leiden.html` toont daarnaast de kaartverkoop voor de Stadsgehoorzaal. De eerste momentopname telt 834 stoelen op de plattegrond en gebruikt de voorlopige schatting van 0–20 verkochte tickets. Omdat de openbare Ticketmatic-plattegrond niet laat zien of niet-selecteerbare stoelen verkocht, gereserveerd of nog niet geopend zijn, worden die niet als verkochte tickets geteld. Deze momentopname wordt handmatig bijgewerkt.
+- `site/leiden.html` toont daarnaast de kaartverkoop voor de Stadsgehoorzaal. De Leidse tracker start met een handmatige beginschatting van 51 verkochte kaarten en vergelijkt daarna de openbare Ticketmatic-beschikbaarheid met de nulmeting van vandaag. Veranderingen in beschikbaarheid tellen als geschatte verkoop; tijdelijke of andere blokkades kunnen de uitkomst beïnvloeden.
+- De GitHub Actions-workflow slaat voor beide locaties ongeveer elke zes uur een meting op en werkt de dashboards bij. De Leidse meting gebruikt `scripts/update_leiden_tracker.py`.
 
 ## Lokaal draaien
 

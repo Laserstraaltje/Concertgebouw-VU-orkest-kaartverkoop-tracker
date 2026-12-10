@@ -1,2 +1,2 @@
-measurement_time,estimated_sold_min,estimated_sold_max,total_seats,source
-2026-12-02T16:27:00+01:00,0,20,834,opening_estimate
+measurement_time,estimated_sold_min,estimated_sold_max,available_seats,reserved_seats,total_seats,source
+2026-12-10T18:16:02+01:00,51,51,533,150,834,manual_baseline
