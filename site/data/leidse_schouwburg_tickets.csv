@@ -1,2 +1,3 @@
 measurement_time,estimated_sold_min,estimated_sold_max,available_seats,reserved_seats,total_seats,source
 2026-12-10T18:16:02+01:00,51,51,533,150,834,manual_baseline
+2026-12-10T18:26:19+01:00,51,51,533,150,834,ticketmatic_delta_estimate
